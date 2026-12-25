@@ -5,123 +5,88 @@ import Footer from '../components/ui/Footer.astro';
 ---
 <BaseLayout
   title="Documentation — Starmesh"
-  description="Starmesh documentation: data sources, transforms, destinations, and support."
+  description="Starmesh documentation: connecting Starmesh to Claude, data sources, recording consent, team visibility and support."
 >
   <Navbar />
   <main class="doc-page">
     <h1>Documentation</h1>
 
     <section>
-      <h2>What Is Starmesh?</h2>
-      <p>Starmesh is a unified analytics platform that transforms raw unstructured data — like call transcripts, meeting recordings, chats, social media posts, and documents — into structured, analyzable insights.</p>
-      <p>We support seamless ingestion from multiple platforms (Zoom, Teams, Gong, Fireflies, Reddit, Google Drive, etc.) and apply advanced AI to extract topics, sentiment, entities, and themes — all without requiring manual effort or custom code.</p>
+      <h2>What is Starmesh?</h2>
+      <p>Starmesh reads your CRM, your customer calls and your email, and answers questions about your deals and accounts. You can ask in Claude through the Starmesh connector. Answers link to the call or record they came from.</p>
     </section>
 
     <section>
-      <h2>Key Capabilities</h2>
-      <ul>
-        <li><strong>Multi-source ingestion:</strong> Connect to audio/video platforms, chat systems, forums, document storage, and more.</li>
-        <li><strong>AI-powered transforms:</strong>
-          <ul>
-            <li>Topic modeling (guided or unsupervised)</li>
-            <li>Sentiment analysis (overall, per speaker, per topic)</li>
-            <li>Entity recognition and classification</li>
-            <li>Embedding generation and semantic search</li>
-          </ul>
-        </li>
-        <li><strong>Pipeline builder:</strong> Define reusable data flows from source to transform to storage.</li>
-        <li><strong>Export to warehouse:</strong> Write output to BigQuery, GCS, or download as CSV/JSON.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Connecting a Data Source</h2>
-      <p>Starmesh supports multiple types of sources. Here's a high-level process to connect one:</p>
+      <h2>Connect Starmesh to Claude</h2>
       <ol>
-        <li>Go to your dashboard → Sources.</li>
-        <li>Select the source type (e.g., Zoom, Reddit, Teams, Google Drive).</li>
-        <li>Follow the prompts to authenticate (via OAuth, service account, or API token).</li>
-        <li>Choose the subset of data you want to analyze (e.g., folders, users, topics, recordings).</li>
-        <li>Starmesh will begin ingesting and preprocessing the content.</li>
+        <li>In Claude, open <strong>Settings → Connectors</strong> and choose <strong>Add custom connector</strong>.</li>
+        <li>Name it <strong>Starmesh</strong> and enter this URL: <code>https://starmesh-chat-253410410619.us-central1.run.app/mcp</code></li>
+        <li>Choose <strong>Connect</strong> and sign in with Google or email.</li>
+        <li>Start a chat and ask a question, for example "Which deals need attention this week?"</li>
       </ol>
-      <h3>Supported source types include:</h3>
+      <p>A free account opens a sample sales book for a fictional company, so you can try Starmesh without connecting any data.</p>
+    </section>
+
+    <section>
+      <h2>What you can ask</h2>
       <table class="doc-table">
         <thead>
-          <tr>
-            <th>Type</th>
-            <th>Examples</th>
-          </tr>
+          <tr><th>Question</th><th>What you get</th></tr>
         </thead>
         <tbody>
-          <tr><td>Audio/Video platforms</td><td>Zoom, Microsoft Teams, Gong, Fireflies</td></tr>
-          <tr><td>Social & forums</td><td>Reddit, Twitter/X, LinkedIn</td></tr>
-          <tr><td>Messaging & support</td><td>Intercom, Slack, Salesforce cases</td></tr>
-          <tr><td>File & doc storage</td><td>Google Drive, Dropbox, SharePoint</td></tr>
-          <tr><td>Email (upcoming)</td><td>Gmail, Outlook</td></tr>
+          <tr><td>Which deals need attention this week, and why?</td><td>Open deals the calls do not support, with the facts behind each</td></tr>
+          <tr><td>Brief me on the Acme renewal before my call</td><td>What happened, what is open and who is involved, with quotes</td></tr>
+          <tr><td>What did buyers say about pricing this quarter?</td><td>Passages from your calls, each linked to its source</td></tr>
+          <tr><td>Who is doing the talking on this deal?</td><td>Seller and buyer talk share for each recent call</td></tr>
         </tbody>
       </table>
-      <p class="doc-note">Note: Not all integrations are available yet. Some source types are coming soon!</p>
+      <p>The connector reads your data. It does not change anything in your CRM, recorder, email or calendar. The one thing it saves from a chat is which sample company and viewer you picked.</p>
     </section>
 
     <section>
-      <h2>Built-in Transforms</h2>
+      <h2>Connecting your own data</h2>
+      <p>Your own data needs a paid plan (see <a href="/pricing/">pricing</a>). Connect your sources in the web app at <a href="https://app.starmesh.ai">app.starmesh.ai</a>, not in Claude.</p>
       <table class="doc-table">
         <thead>
-          <tr>
-            <th>Transform</th>
-            <th>Description</th>
-          </tr>
+          <tr><th>Type</th><th>Sources</th></tr>
         </thead>
         <tbody>
-          <tr><td>Topic Modeling</td><td>Extract structured topics from conversations or text (LLM or traditional models)</td></tr>
-          <tr><td>Sentiment Analysis</td><td>Detect sentiment per document, per speaker, or by topic</td></tr>
-          <tr><td>Entity Recognition</td><td>Identify companies, products, features, competitors, people, and intent</td></tr>
-          <tr><td>Embeddings & Search</td><td>Generate dense vector representations for semantic similarity or retrieval</td></tr>
-          <tr><td>Custom Prompt Workflows</td><td>Define prompt-based transformations with output schema enforcement</td></tr>
+          <tr><td>CRM</td><td>Salesforce, Attio, HubSpot</td></tr>
+          <tr><td>Calls</td><td>Gong, Zoom, Microsoft Teams, Granola</td></tr>
+          <tr><td>Support chat</td><td>Intercom</td></tr>
+          <tr><td>Email</td><td>Gmail</td></tr>
+          <tr><td>Calendar</td><td>Google Calendar</td></tr>
         </tbody>
       </table>
     </section>
 
     <section>
-      <h2>Destinations</h2>
-      <p>Once analyzed, your data can be exported to:</p>
-      <ul>
-        <li>Google BigQuery</li>
-        <li>Google Cloud Storage</li>
-        <li>Download</li>
-        <li>Upcoming: Snowflake and PostgreSQL</li>
-      </ul>
+      <h2>Recording and consent</h2>
+      <p>Starmesh does not record or join meetings. It reads recordings, transcripts, notes and emails that already exist in the tools you connect. Starmesh does not contact or notify the people in them.</p>
+      <p>Before you connect a source, you must tell everyone on your calls, both customers and your own colleagues, that they are recorded and that the calls are analyzed by AI, and get their consent where the law requires it. Some recording tools give participants no notice, so telling them is up to you.</p>
     </section>
 
     <section>
-      <h2>Testing and Observability</h2>
+      <h2>What a team can see</h2>
       <ul>
-        <li>Preview mode for pipeline testing</li>
-        <li>Logs and data flow diagrams</li>
-        <li>Versioned runs to compare model configurations</li>
+        <li>Admins and Leads can ask about and open a member's calls that are linked to a deal, including transcripts, summaries and talk time.</li>
+        <li>They cannot see a member's emails, calendar, calls not linked to a deal, or Starmesh chat history.</li>
+        <li>The company CRM is shared. Leads see the deals owned by people in their teams.</li>
+        <li>Each member can see who can view their data, and a log of those views, under <strong>Settings → Team</strong>.</li>
       </ul>
+      <p>If you set up a team, tell members this before you invite them.</p>
     </section>
 
     <section>
-      <h2>Security and Access Control</h2>
+      <h2>Disconnecting and deleting data</h2>
       <ul>
-        <li>OAuth 2.0 and service account authentication</li>
-        <li>Encryption at rest and in transit</li>
-        <li>Fine-grained access control</li>
-        <li>No indefinite storage of raw content unless explicitly configured</li>
+        <li>To disconnect a source, open <strong>Settings → Data sources</strong> in the web app. On a team, data already synced stays in storage until an Admin erases it.</li>
+        <li><strong>Settings → Account → Reset account</strong> removes every connected source and the data synced from it. You stay signed in.</li>
+        <li><strong>Settings → Account → Delete account</strong> deletes your account and every connected source. It cannot be undone.</li>
+        <li>To remove Starmesh from Claude, open <strong>Settings → Connectors</strong> in Claude and disconnect it.</li>
       </ul>
-    </section>
+      <p>You can also email <a href="mailto:support@starmesh.ai">support@starmesh.ai</a>.</p>
 
-    <section>
-      <h2>Disconnecting a Source or Deleting Data</h2>
-      <p>To disconnect a data source:</p>
-      <ol>
-        <li>Go to Sources tab.</li>
-        <li>Click the settings icon for the source.</li>
-        <li>Click Revoke Access or Disconnect.</li>
-      </ol>
-      <p>To delete ingested data, go to Settings → Data Management and request deletion, or email <a href="mailto:support@starmesh.ai">support@starmesh.ai</a>.</p>
-      
       <h3>Removing Starmesh from your Zoom Apps</h3>
       <ol>
         <li>Log in to your Zoom account and navigate to the Zoom App Marketplace.</li>
@@ -132,9 +97,22 @@ import Footer from '../components/ui/Footer.astro';
     </section>
 
     <section>
-      <h2>Need Help?</h2>
+      <h2>Troubleshooting</h2>
+      <table class="doc-table">
+        <thead>
+          <tr><th>Problem</th><th>What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Claude says the tools are unavailable or asks you to sign in</td><td>Open Settings → Connectors in Claude and connect Starmesh again</td></tr>
+          <tr><td>Answers still come from the sample after you connected your data</td><td>Check that syncing has started in the web app, then disconnect and reconnect Starmesh in Claude</td></tr>
+          <tr><td>A recent call is missing</td><td>Check the source under Settings → Data sources. New data appears after the next sync</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Need help?</h2>
       <p>Email: <a href="mailto:support@starmesh.ai">support@starmesh.ai</a></p>
-      <p>Website: <a href="https://starmesh.ai" target="_blank" rel="noopener">https://starmesh.ai</a></p>
     </section>
   </main>
   <Footer />
@@ -190,6 +168,14 @@ import Footer from '../components/ui/Footer.astro';
   .doc-page ul,
   .doc-page ol {
     padding-left: 1.5rem;
+  }
+
+  .doc-page ul {
+    list-style: disc;
+  }
+
+  .doc-page ol {
+    list-style: decimal;
   }
 
   .doc-page li {
@@ -250,6 +236,12 @@ import Footer from '../components/ui/Footer.astro';
     border-left: 3px solid rgba(129, 140, 248, 0.7);
     border-radius: 0 8px 8px 0;
     margin: 1rem 0;
+  }
+
+  .doc-page code {
+    font-size: 0.875rem;
+    color: #FAFAFA;
+    overflow-wrap: anywhere;
   }
 
   .doc-page section {
